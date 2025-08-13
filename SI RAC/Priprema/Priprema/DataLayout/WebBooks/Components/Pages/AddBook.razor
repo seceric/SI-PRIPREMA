@@ -1,0 +1,59 @@
+﻿@page "/addBook"
+@using DataLayout.Model
+@using BussinessLayer
+@rendermode InteractiveServer
+@inject IBussinessBook bussinessBook
+@inject NavigationManager NV
+
+<h3>AddBook</h3>
+
+@if(book !=null)
+{
+    <form>
+        <div class="mb-3">
+            <label for="exampleInput1" class="form-label">Title</label>
+            <input @bind="book.Title" type="text" class="form-control" id="exampleInput1">
+
+        </div>
+        <div class="mb-3">
+            <label for="exampleInput2" class="form-label">Description</label>
+            <input @bind="book.Description" type="text" class="form-control" id="exampleInput2">
+
+        </div>
+        <div class="mb-3">
+            <label for="exampleInput3" class="form-label">Number of pages</label>
+            <input @bind="book.NumberOfPage" type="number" class="form-control" id="exampleInput3">
+
+        </div>
+        <button type="button" @onclick="Save" class="btn btn-primary">Unesi</button>
+        <p class="text-danger">@message</p>
+    
+    </form>
+}
+
+
+@code {
+
+    private Book? book;
+    private string? message;
+    protected override void OnInitialized()
+    {
+        book = new Book();
+    }
+    private void Save()
+    {
+        if (book !=null)
+        {
+            string res = bussinessBook.InsertBook(book);
+            if ( res == "Uspesno")
+            {
+                NV.NavigateTo("/books");
+            }
+            else
+            {
+                message = res;
+            }
+        }
+    }
+
+}
